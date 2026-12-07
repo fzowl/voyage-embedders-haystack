@@ -1,7 +1,18 @@
 import os
+from importlib import metadata
 
 from haystack.utils.auth import Secret
 from voyageai import AsyncClient, Client
+
+PACKAGE_NAME = "voyage-embedders-haystack"
+
+
+def _package_version() -> str:
+    """Version of the installed package, or "unknown" if it is not installed (for example in a source checkout)."""
+    try:
+        return metadata.version(PACKAGE_NAME)
+    except metadata.PackageNotFoundError:
+        return "unknown"
 
 
 class VoyageClientMixin:
@@ -56,5 +67,8 @@ class VoyageClientMixin:
         api_key = self.api_key.resolve_value()
         if self._client is None:
             self._client = Client(api_key=api_key, max_retries=self._max_retries, timeout=self._timeout)
+            # Identify this integration to the API in the `X-Voyage-Wrapper` header.
+            self._client.append_client_metadata(PACKAGE_NAME, _package_version())
         if self._async_client is None:
             self._async_client = AsyncClient(api_key=api_key, max_retries=self._max_retries, timeout=self._timeout)
+            self._async_client.append_client_metadata(PACKAGE_NAME, _package_version())

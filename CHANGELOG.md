@@ -15,7 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The minimum `voyageai` version is now `0.4.0`, which supports auto-chunking.
+- The minimum `voyageai` version is now `0.6.1`: `0.4.0` added auto-chunking and `0.6.1` sends the `User-Agent` and `X-Voyage-Model` headers.
+- The clients identify this package to the API in the `X-Voyage-Wrapper` header (`voyage-embedders-haystack/<version>`).
 - Documentation and package description now use the name "Voyage AI by MongoDB". Package, class and module names, import paths and `VOYAGE_API_KEY` are unchanged.
 - Docstrings list `voyage-code-4`, `voyage-3.5` and `voyage-3.5-lite` among the models that support `output_dimension` and `output_dtype`, and recommend `rerank-3` and `rerank-3-lite`; the reranker examples use `rerank-3`.
 
